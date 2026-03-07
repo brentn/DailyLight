@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1738604637999,
+  "timestamp": 1772856353440,
   "index": "/index.html",
   "assetGroups": [
     {
@@ -12,11 +12,10 @@
       },
       "urls": [
         "/index.html",
-        "/main.c25d2af75647e9f6.js",
+        "/main-Z5FHXT5H.js",
         "/manifest.webmanifest",
-        "/polyfills.25761f2e8971fbf7.js",
-        "/runtime.acb88ffccca07d04.js",
-        "/styles.823a63d5d549c434.css"
+        "/polyfills-5CFQRCPP.js",
+        "/styles-X5QUN3JQ.css"
       ],
       "patterns": []
     },
@@ -28,7 +27,6 @@
         "ignoreVary": true
       },
       "urls": [
-        "/Montserrat-VariableFont_wght.f595c38f5aaaeca5.ttf",
         "/assets/DailyLight.NIV.json",
         "/assets/DailyLight.json",
         "/assets/Montserrat-VariableFont_wght.ttf",
@@ -40,18 +38,16 @@
   ],
   "dataGroups": [],
   "hashTable": {
-    "/Montserrat-VariableFont_wght.f595c38f5aaaeca5.ttf": "debd10e57fb07dd24187c41679885129449c1435",
     "/assets/DailyLight.NIV.json": "db5ab0315269fc9a2da0edf7a6a770e6448fd1a6",
     "/assets/DailyLight.json": "f495bc1dceced2b8565650a3d7af47904f4b56a9",
     "/assets/Montserrat-VariableFont_wght.ttf": "debd10e57fb07dd24187c41679885129449c1435",
     "/assets/icons/icon-192x192.png": "ea83e40de4437d03c9346c7eba7d05cb5c0624ac",
     "/assets/icons/icon-96x96.png": "e8b04a59ebe4e69f7165e57ff52af3430618ee29",
-    "/index.html": "ab44539ef1ba7be6e774c12e37c6e82e65bb52f2",
-    "/main.c25d2af75647e9f6.js": "171ea4fe53e984a00d5365f8248991c5639e3dd0",
+    "/index.html": "ed20edf32dd62e6d87b80b25a58f87a045c861ea",
+    "/main-Z5FHXT5H.js": "1dc4fd409ed69f5cecded244c27fa4a9d7c64857",
     "/manifest.webmanifest": "41adb770c7ee22244dca92b993aa430d9f0b8412",
-    "/polyfills.25761f2e8971fbf7.js": "f4a82eaa90111163cfb5fd9114c0fdcf553af858",
-    "/runtime.acb88ffccca07d04.js": "7dfb620d8cac62109075c34edd8a8116c148320b",
-    "/styles.823a63d5d549c434.css": "0d0ca73d883e23c2f2c0ab7691aba2400a820ed8"
+    "/polyfills-5CFQRCPP.js": "f2241e9a25858f895ce299d15f6f22e849e2fd72",
+    "/styles-X5QUN3JQ.css": "90bf8704b1c20d5b57fcb5bcc7354d8c26483400"
   },
   "navigationUrls": [
     {
