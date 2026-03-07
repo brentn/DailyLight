@@ -6,22 +6,26 @@
       <div class="columns is-fullwidth is-mobile">
         <span class="column">{{cardDate | date:'MMMM d'}}</span>
         <a class='column is-info has-text-right cursor-pointer' [innerHTML]="isMorning?'morning':'evening'"
-          (click)="toggleMorning()"></a>
+        (click)="toggleMorning()"></a>
       </div>
     </div>
 
-    <div *ngIf="card" class="card-content transition {{transition}}">
-      <section class="heading">
-        <p [innerHTML]="isMorning?card.morning.heading:card.evening.heading"></p>
-      </section>
-      <section class="drop-cap" [innerHTML]="(isMorning?card.morning.text:card.evening.text) | format"></section>
-    </div>
-
-    <div *ngIf="cards && !card" class="card-content">
-      <div class="missing notification is-info">
-        Missing content
+    @if (card) {
+      <div class="card-content transition {{transition}}">
+        <section class="heading">
+          <p [innerHTML]="isMorning?card.morning.heading:card.evening.heading"></p>
+        </section>
+        <section class="drop-cap" [innerHTML]="(isMorning?card.morning.text:card.evening.text) | format"></section>
       </div>
-    </div>
+    }
+
+    @if (cards && !card) {
+      <div class="card-content">
+        <div class="missing notification is-info">
+          Missing content
+        </div>
+      </div>
+    }
 
     <div class="card-footer is-fullwidth">
       <div class="references is-small" [innerHTML]="isMorning?card?.morning?.references:card?.evening?.references">
@@ -30,9 +34,15 @@
     </div>
   </div>
 
-  <button *ngIf="!isTouchDevice()" class="left button" (click)="priorDay()">&nbsp;&lt;</button>
-  <button *ngIf="!isTouchDevice()" class="right button is-hidden-mobile" (click)="nextDay()">&gt;&nbsp;</button>
-  <button *ngIf="!isTouchDevice()" class="right button is-mobile is-hidden-tablet"
+  @if (!isTouchDevice()) {
+    <button class="left button" (click)="priorDay()">&nbsp;&lt;</button>
+  }
+  @if (!isTouchDevice()) {
+    <button class="right button is-hidden-mobile" (click)="nextDay()">&gt;&nbsp;</button>
+  }
+  @if (!isTouchDevice()) {
+    <button class="right button is-mobile is-hidden-tablet"
     (click)="nextDay()">&gt;&nbsp;</button>
+  }
 
 </div>
