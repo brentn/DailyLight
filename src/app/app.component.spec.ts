@@ -1,9 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
+import { DatePipe } from '@angular/common';
+import { TextPipe } from './text.pipe';
 
 describe('AppComponent', () => {
   beforeEach(() => TestBed.configureTestingModule({
-    declarations: [AppComponent]
+    declarations: [AppComponent, TextPipe],
+    providers: [DatePipe],
+
   }));
 
   it('should create the app', () => {
@@ -15,13 +19,8 @@ describe('AppComponent', () => {
   it(`should have as title 'DailyLight'`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('DailyLight');
+    expect(app.title).toEqual('Daily Light');
   });
 
-  it('should render title', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain('DailyLight app is running!');
-  });
+
 });

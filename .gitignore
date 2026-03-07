@@ -3,6 +3,7 @@
 # Compiled output
 !/dist
 !/docs
+!/docs/browser
 /tmp
 /out-tsc
 /bazel-out

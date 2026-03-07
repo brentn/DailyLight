@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1734804410985,
+  "timestamp": 1772855046927,
   "index": "/DailyLight/index.html",
   "assetGroups": [
     {
@@ -12,11 +12,10 @@
       },
       "urls": [
         "/DailyLight/index.html",
-        "/DailyLight/main.6bb40d666e8cdb8b.js",
+        "/DailyLight/main-CK3CLMT6.js",
         "/DailyLight/manifest.webmanifest",
-        "/DailyLight/polyfills.25761f2e8971fbf7.js",
-        "/DailyLight/runtime.acb88ffccca07d04.js",
-        "/DailyLight/styles.823a63d5d549c434.css"
+        "/DailyLight/polyfills-FFHMD2TL.js",
+        "/DailyLight/styles-X5QUN3JQ.css"
       ],
       "patterns": []
     },
@@ -28,7 +27,6 @@
         "ignoreVary": true
       },
       "urls": [
-        "/DailyLight/Montserrat-VariableFont_wght.f595c38f5aaaeca5.ttf",
         "/DailyLight/assets/DailyLight.NIV.json",
         "/DailyLight/assets/DailyLight.json",
         "/DailyLight/assets/Montserrat-VariableFont_wght.ttf",
@@ -40,18 +38,16 @@
   ],
   "dataGroups": [],
   "hashTable": {
-    "/DailyLight/Montserrat-VariableFont_wght.f595c38f5aaaeca5.ttf": "debd10e57fb07dd24187c41679885129449c1435",
-    "/DailyLight/assets/DailyLight.NIV.json": "9b739ac74a6ba8ef8763a9f5db9d74048d7cab9b",
+    "/DailyLight/assets/DailyLight.NIV.json": "db5ab0315269fc9a2da0edf7a6a770e6448fd1a6",
     "/DailyLight/assets/DailyLight.json": "f495bc1dceced2b8565650a3d7af47904f4b56a9",
     "/DailyLight/assets/Montserrat-VariableFont_wght.ttf": "debd10e57fb07dd24187c41679885129449c1435",
     "/DailyLight/assets/icons/icon-192x192.png": "ea83e40de4437d03c9346c7eba7d05cb5c0624ac",
     "/DailyLight/assets/icons/icon-96x96.png": "e8b04a59ebe4e69f7165e57ff52af3430618ee29",
-    "/DailyLight/index.html": "b38a048b3575cadfd61f83746fbd1e0ba8697aca",
-    "/DailyLight/main.6bb40d666e8cdb8b.js": "e9e7e45bcac8b1e80ef22c4fd8af856a392dcad8",
+    "/DailyLight/index.html": "aad931a855431a1a700e18befac113f4e4327c2f",
+    "/DailyLight/main-CK3CLMT6.js": "b363e33f90086c275f422b7695197165cd0f71a8",
     "/DailyLight/manifest.webmanifest": "41adb770c7ee22244dca92b993aa430d9f0b8412",
-    "/DailyLight/polyfills.25761f2e8971fbf7.js": "f4a82eaa90111163cfb5fd9114c0fdcf553af858",
-    "/DailyLight/runtime.acb88ffccca07d04.js": "7dfb620d8cac62109075c34edd8a8116c148320b",
-    "/DailyLight/styles.823a63d5d549c434.css": "0d0ca73d883e23c2f2c0ab7691aba2400a820ed8"
+    "/DailyLight/polyfills-FFHMD2TL.js": "f49b49a155bc7d192db62a4c15d0a612b460a667",
+    "/DailyLight/styles-X5QUN3JQ.css": "90bf8704b1c20d5b57fcb5bcc7354d8c26483400"
   },
   "navigationUrls": [
     {
