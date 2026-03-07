@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'format'
+    name: 'format',
+    standalone: false
 })
 export class TextPipe implements PipeTransform {
   private separateParagraphs(value: string): string {
