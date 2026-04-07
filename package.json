@@ -10,21 +10,21 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^20.3.17",
-    "@angular/common": "^20.3.17",
-    "@angular/compiler": "^20.3.17",
-    "@angular/core": "^20.3.17",
-    "@angular/platform-browser": "^20.3.17",
-    "@angular/platform-browser-dynamic": "^20.3.17",
-    "@angular/service-worker": "^20.3.17",
+    "@angular/animations": "^20.3.18",
+    "@angular/common": "^20.3.18",
+    "@angular/compiler": "^20.3.18",
+    "@angular/core": "^20.3.18",
+    "@angular/platform-browser": "^20.3.18",
+    "@angular/platform-browser-dynamic": "^20.3.18",
+    "@angular/service-worker": "^20.3.18",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "@angular/build": "^20.3.19",
-    "@angular/cli": "~20.3.19",
-    "@angular/compiler-cli": "^20.3.17",
+    "@angular/build": "^20.3.22",
+    "@angular/cli": "~20.3.22",
+    "@angular/compiler-cli": "^20.3.18",
     "@types/jasmine": "~4.3.0",
     "jasmine-core": "~4.6.0",
     "karma": "~6.4.0",
@@ -33,5 +33,9 @@
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "5.9.3"
+  },
+  "overrides": {
+    "vite": "7.3.2",
+    "picomatch": "4.0.4"
   }
 }
