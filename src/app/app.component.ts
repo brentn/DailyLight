@@ -1,7 +1,7 @@
-import { trigger, transition, style, animate } from '@angular/animations';
 import { ChangeDetectorRef, Component, ChangeDetectionStrategy } from '@angular/core';
 import { ICard } from './iCard';
 import { DatePipe } from '@angular/common';
+import { TextPipe } from './text.pipe';
 import * as kjvVersion from '../assets/DailyLight.json';
 import * as nivVersion from '../assets/DailyLight.NIV.json';
 
@@ -12,7 +12,8 @@ const EVENING_HOUR = 16;
     templateUrl: './app.component.html',
     styleUrls: ['./app.component.css'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [DatePipe, TextPipe],
+    providers: [DatePipe]
 })
 export class AppComponent {
   private swipeCoord?: [number, number];

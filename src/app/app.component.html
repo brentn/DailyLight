@@ -28,7 +28,7 @@
     }
 
     <div class="card-footer is-fullwidth">
-      <div class="references is-small" [innerHTML]="isMorning?$safeNavigationMigration(card?.morning?.references):$safeNavigationMigration(card?.evening?.references)">
+      <div class="references is-small" [innerHTML]="isMorning?card?.morning.references:card?.evening.references">
       </div>
       <a class="version cursor-pointer" (click)="onChangeVersion() ">{{version}}</a>
     </div>
@@ -36,13 +36,8 @@
 
   @if (!isTouchDevice()) {
     <button class="left button" (click)="priorDay()">&nbsp;&lt;</button>
-  }
-  @if (!isTouchDevice()) {
     <button class="right button is-hidden-mobile" (click)="nextDay()">&gt;&nbsp;</button>
-  }
-  @if (!isTouchDevice()) {
-    <button class="right button is-mobile is-hidden-tablet"
-    (click)="nextDay()">&gt;&nbsp;</button>
+    <button class="right button is-mobile is-hidden-tablet" (click)="nextDay()">&gt;&nbsp;</button>
   }
 
 </div>

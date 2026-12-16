@@ -1,8 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { DatePipe } from '@angular/common';
 import { vi } from 'vitest';
 import { AppComponent } from './app.component';
-import { TextPipe } from './text.pipe';
 
 // Local times: the app shows the Morning Devotional before 16:00, the Evening one after.
 const JAN_1_MORNING = new Date(2026, 0, 1, 9, 0);
@@ -26,10 +24,7 @@ async function render(now: Date, device: 'desktop' | 'touch' = 'desktop') {
   if (device === 'desktop') simulateDesktop();
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(now);
-  TestBed.configureTestingModule({
-    declarations: [AppComponent, TextPipe],
-    providers: [DatePipe],
-  });
+  TestBed.configureTestingModule({ imports: [AppComponent] });
   const fixture = TestBed.createComponent(AppComponent);
   const el: HTMLElement = fixture.nativeElement;
   const settle = async () => {
