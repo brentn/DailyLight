@@ -10,7 +10,7 @@ export class TextPipe implements PipeTransform {
   }
   private highlightLORD(value: string): string {
     return value.replace(/LORD'S/g, "<span class='lord'>LORD's</span>")
-      .replace(/LORD(?!S)(?!&nbsp;)/g, "<span class='lord'>LORD</span>")
+      .replace(/LORD(?!S|'s<\/span>)(?!&nbsp;)/g, "<span class='lord'>LORD</span>")
   }
   private capitalizeFirstWord(value: string): string {
     let index: number = value.substring(2).indexOf(' ') + 2;
