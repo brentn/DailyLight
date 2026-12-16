@@ -20,7 +20,7 @@ function simulateDesktop() {
   restoreTouch = () => Object.defineProperty(owner!, 'ontouchstart', descriptor);
 }
 
-async function render(now: Date, device: 'desktop' | 'touch' = 'desktop') {
+async function render(now: Date, device: 'desktop' | 'touch' = 'desktop', { waitForData = true } = {}) {
   if (device === 'desktop') simulateDesktop();
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(now);
@@ -32,7 +32,11 @@ async function render(now: Date, device: 'desktop' | 'touch' = 'desktop') {
     await fixture.whenStable();
     fixture.detectChanges();
   };
-  await settle();
+  if (waitForData) {
+    await settle();
+  } else {
+    fixture.detectChanges();
+  }
 
   const text = (selector: string) => el.querySelector(selector)?.textContent?.trim() ?? '';
   const click = async (selector: string) => {
@@ -64,6 +68,12 @@ async function render(now: Date, device: 'desktop' | 'touch' = 'desktop') {
     nextDay: () => click('button.right'),
     toggleTimeOfDay: () => click('.card-header a'),
     switchVersion: () => click('a.version'),
+    /** Clicks the Version link and renders once, without waiting for the new Version to load. */
+    startSwitchingVersion: () => {
+      (el.querySelector('a.version') as HTMLElement).click();
+      fixture.detectChanges();
+    },
+    settle,
     swipe,
   };
 }
@@ -146,11 +156,33 @@ describe('Daily Light', () => {
     expect(app.heading()).toContain('One thing I do: Forgetting what is behind');
   });
 
+  it('falls back to KJV when the remembered Version is not one the app offers', async () => {
+    localStorage.setItem('Version', 'ESV');
+    const app = await render(JAN_1_MORNING);
+    expect(app.version()).toBe('KJV');
+    expect(app.heading()).toContain('This one thing I do');
+  });
+
   it('says the content is missing when a Devotional is empty', async () => {
     // The NIV data has no Morning Devotional for August 16.
     localStorage.setItem('Version', 'NIV');
     const app = await render(new Date(2026, 7, 16, 9, 0));
     expect(app.missing()).toBe('Missing content');
     expect(app.heading()).toBe('');
+  });
+
+  it('does not report missing content while a Version is still loading', async () => {
+    const app = await render(JAN_1_MORNING, 'desktop', { waitForData: false });
+    expect(app.missing()).toBe('');
+    await app.settle();
+    expect(app.heading()).toContain('This one thing I do');
+  });
+
+  it('does not report missing content while switching Version', async () => {
+    const app = await render(JAN_1_MORNING);
+    app.startSwitchingVersion();
+    expect(app.missing()).toBe('');
+    await app.settle();
+    expect(app.heading()).toContain('One thing I do: Forgetting what is behind');
   });
 });

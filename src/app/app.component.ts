@@ -1,13 +1,17 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, resource, signal } from '@angular/core';
 import { formatDate } from '@angular/common';
 import { Day, Devotional, Version } from './day';
 import { TextPipe } from './text.pipe';
-import * as kjvVersion from '../assets/DailyLight.json';
-import * as nivVersion from '../assets/DailyLight.NIV.json';
 
 const EVENING_HOUR = 16;
 const ONE_DAY_MS = 86400000;
 const VERSION_KEY = 'Version';
+
+/** Each Version's Days live in their own lazily loaded chunk, outside the initial bundle. */
+const loadDays: Record<Version, () => Promise<Day[]>> = {
+  KJV: () => import('./data/DailyLight.json').then(m => m.default.days),
+  NIV: () => import('./data/DailyLight.NIV.json').then(m => m.default.days),
+};
 
 @Component({
   selector: 'app-root',
@@ -19,7 +23,7 @@ export class AppComponent {
   readonly title = 'Daily Light';
   readonly isTouchDevice = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
 
-  readonly version = signal<Version>((localStorage.getItem(VERSION_KEY) as Version | null) ?? 'KJV');
+  readonly version = signal<Version>(localStorage.getItem(VERSION_KEY) === 'NIV' ? 'NIV' : 'KJV');
   readonly date = signal(new Date());
   readonly isMorning = signal(new Date().getHours() < EVENING_HOUR);
   readonly transition = signal<'left' | 'right' | undefined>(undefined);
@@ -27,12 +31,22 @@ export class AppComponent {
   /** The Day's key in the data, e.g. "January 1". */
   readonly dateLabel = computed(() => formatDate(this.date(), 'MMMM d', 'en-US'));
 
-  private readonly days = computed<Day[]>(() =>
-    this.version() === 'KJV' ? kjvVersion.days : nivVersion.days);
+  private readonly days = resource({
+    params: () => this.version(),
+    loader: ({ params: version }) => loadDays[version](),
+  });
 
-  /** The Devotional to show, or undefined when it is missing from the data. */
+  /** True once the current Version's Days have loaded. */
+  readonly isLoaded = computed(() => this.days.hasValue());
+
+  /** True when the current Version's Days could not be loaded, e.g. offline before they were cached. */
+  readonly loadFailed = computed(() => this.days.status() === 'error');
+
+  /** The Devotional to show, or undefined while loading or when it is missing from the data. */
   readonly devotional = computed<Devotional | undefined>(() => {
-    const day = this.days().find(d => d.date === this.dateLabel());
+    // value() throws while the resource is in the error state, so only read it once loaded.
+    const days = this.days.hasValue() ? this.days.value() : undefined;
+    const day = days?.find(d => d.date === this.dateLabel());
     const devotional = this.isMorning() ? day?.morning : day?.evening;
     return devotional && devotional.text.length > 1 ? devotional : undefined;
   });
@@ -57,6 +71,10 @@ export class AppComponent {
     const version: Version = this.version() === 'KJV' ? 'NIV' : 'KJV';
     localStorage.setItem(VERSION_KEY, version);
     this.version.set(version);
+  }
+
+  retryLoad(): void {
+    this.days.reload();
   }
 
   swipe(e: TouchEvent, when: 'start' | 'end'): void {

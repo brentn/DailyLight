@@ -17,7 +17,14 @@
         </section>
         <section class="drop-cap" [innerHTML]="devotional.text | format"></section>
       </div>
-    } @else {
+    } @else if (loadFailed()) {
+      <div class="card-content">
+        <div class="load-failed notification is-warning">
+          Couldn't load the {{ version() }} Version. Check your connection and
+          <a class="cursor-pointer" (click)="retryLoad()">try again</a>.
+        </div>
+      </div>
+    } @else if (isLoaded()) {
       <div class="card-content">
         <div class="missing notification is-info">
           Missing content
