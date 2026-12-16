@@ -1,25 +1,23 @@
 <div class="content">
-  <h1 class="title">{{title}}</h1>
+  <h1 class="title">{{ title }}</h1>
 
   <div class="card" (touchstart)="swipe($event, 'start')" (touchend)="swipe($event, 'end')">
     <div class="card-header">
       <div class="columns is-fullwidth is-mobile">
-        <span class="column">{{cardDate | date:'MMMM d'}}</span>
-        <a class='column is-info has-text-right cursor-pointer' [innerHTML]="isMorning?'morning':'evening'"
+        <span class="column">{{ dateLabel() }}</span>
+        <a class='column is-info has-text-right cursor-pointer' [innerHTML]="isMorning() ? 'morning' : 'evening'"
         (click)="toggleMorning()"></a>
       </div>
     </div>
 
-    @if (card) {
-      <div class="card-content transition {{transition}}">
+    @if (devotional(); as devotional) {
+      <div class="card-content transition {{ transition() }}">
         <section class="heading">
-          <p [innerHTML]="isMorning?card.morning.heading:card.evening.heading"></p>
+          <p [innerHTML]="devotional.heading"></p>
         </section>
-        <section class="drop-cap" [innerHTML]="(isMorning?card.morning.text:card.evening.text) | format"></section>
+        <section class="drop-cap" [innerHTML]="devotional.text | format"></section>
       </div>
-    }
-
-    @if (cards && !card) {
+    } @else {
       <div class="card-content">
         <div class="missing notification is-info">
           Missing content
@@ -28,13 +26,13 @@
     }
 
     <div class="card-footer is-fullwidth">
-      <div class="references is-small" [innerHTML]="isMorning?card?.morning.references:card?.evening.references">
+      <div class="references is-small" [innerHTML]="devotional()?.references">
       </div>
-      <a class="version cursor-pointer" (click)="onChangeVersion() ">{{version}}</a>
+      <a class="version cursor-pointer" (click)="onChangeVersion()">{{ version() }}</a>
     </div>
   </div>
 
-  @if (!isTouchDevice()) {
+  @if (!isTouchDevice) {
     <button class="left button" (click)="priorDay()">&nbsp;&lt;</button>
     <button class="right button is-hidden-mobile" (click)="nextDay()">&gt;&nbsp;</button>
     <button class="right button is-mobile is-hidden-tablet" (click)="nextDay()">&gt;&nbsp;</button>
